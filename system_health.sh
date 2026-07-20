@@ -117,11 +117,29 @@ service_management() {
 
 }
 
+disk_usage() {
+echo "disk usage"
+df -h 
+
+usage=$(df / | awk 'NR==2 {gsub("%","", $5); print $5}') 
+
+if [ "$usage" -ge 80 ]
+then 
+	echo "warning disk usage is greater then 80%"
+
+else 
+	echo "disk usage is normal"
+
+fi
+
+}
+
 #=========================Main Program=========================#
 echo "1. system_information"
 echo "2. user_management"
 echo "3. backup_directory"
 echo "4. service_management"
+echo "5. disk_usage"
 
 read -p "choose the number " number
 
@@ -133,6 +151,8 @@ case $number in
 	3) backup_directory
 		;;
 	4) service_management
+		;;
+	5) disk_usage
 		;;
 	*)
 		echo "invalid option" 
