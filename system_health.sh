@@ -137,6 +137,14 @@ fi
 memory_usage() {
 	echo "Memory Information"
 	free -h 
+
+}
+
+search_file() {
+
+	read -p "enter the filename:" filename 
+	find / -name "$filename" 2>/dev/null
+
 }
 #=========================Main Program=========================#
 echo "1. system_information"
@@ -145,6 +153,7 @@ echo "3. backup_directory"
 echo "4. service_management"
 echo "5. disk_usage"
 echo "6. memory_usage"
+echo "7. search_file"
 
 read -p "choose the number " number
 
@@ -160,6 +169,8 @@ case $number in
 	5) disk_usage
 		;;
 	6) memory_usage
+		;;
+	7) search_file
 		;;
 	*)
 		echo "invalid option" 
