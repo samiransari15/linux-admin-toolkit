@@ -134,12 +134,17 @@ fi
 
 }
 
+memory_usage() {
+	echo "Memory Information"
+	free -h 
+}
 #=========================Main Program=========================#
 echo "1. system_information"
 echo "2. user_management"
 echo "3. backup_directory"
 echo "4. service_management"
 echo "5. disk_usage"
+echo "6. memory_usage"
 
 read -p "choose the number " number
 
@@ -153,6 +158,8 @@ case $number in
 	4) service_management
 		;;
 	5) disk_usage
+		;;
+	6) memory_usage
 		;;
 	*)
 		echo "invalid option" 
