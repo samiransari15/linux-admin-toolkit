@@ -154,6 +154,7 @@ echo "4. service_management"
 echo "5. disk_usage"
 echo "6. memory_usage"
 echo "7. search_file"
+echo "8. Exit"
 
 read -p "choose the number " number
 
@@ -171,6 +172,9 @@ case $number in
 	6) memory_usage
 		;;
 	7) search_file
+		;;
+	8) echo "good luck"
+		exit 0
 		;;
 	*)
 		echo "invalid option" 
